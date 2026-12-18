@@ -54,22 +54,87 @@
             border-color: rgba(255, 255, 255, 0.08);
         }
 
-        /* Brushed Gold Gradient Text */
+        /* Brushed Gold Gradient Text with Smooth Shimmer */
         .text-gold-gradient {
-            background: linear-gradient(135deg, #E6CE85 0%, #C9A84C 50%, #9E7F2F 100%);
+            background: linear-gradient(110deg, #9E7F2F 0%, #E6CE85 28%, #C9A84C 50%, #F4E4B3 72%, #9E7F2F 100%);
+            background-size: 220% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            animation: goldShimmer 7s linear infinite;
+        }
+        @keyframes goldShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        /* Top Scroll Progress Line */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            width: 0%;
+            z-index: 60;
+            background: linear-gradient(90deg, #9E7F2F 0%, #E6CE85 50%, #C9A84C 100%);
+            box-shadow: 0 0 10px rgba(201, 168, 76, 0.65);
+            transition: width 0.08s linear;
+        }
+
+        /* Hero Ken Burns Slow Zoom */
+        .ken-burns {
+            animation: kenBurns 22s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        @keyframes kenBurns {
+            0% { transform: scale(1.03) translate3d(0, 0, 0); }
+            100% { transform: scale(1.12) translate3d(-1.2%, -1%, 0); }
+        }
+
+        /* Hero Scroll Indicator Animation */
+        .scroll-line {
+            animation: scrollPulse 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+            transform-origin: top;
+        }
+        @keyframes scrollPulse {
+            0% { transform: scaleY(0); opacity: 0; }
+            35% { transform: scaleY(1); opacity: 1; }
+            75% { transform: scaleY(1); opacity: 0.25; }
+            100% { transform: scaleY(0); opacity: 0; }
+        }
+
+        /* Subtle Breathing Glow for Signature Imperator Tier */
+        .imperator-glow {
+            animation: pulseGlow 5s ease-in-out infinite;
+        }
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 32px -12px rgba(201, 168, 76, 0.22), 0 18px 40px -15px rgba(0, 0, 0, 0.7);
+                border-color: rgba(201, 168, 76, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 52px -8px rgba(201, 168, 76, 0.38), 0 22px 48px -15px rgba(0, 0, 0, 0.78);
+                border-color: rgba(230, 206, 133, 0.85);
+            }
         }
 
         /* Luxury Card Hover Effect */
         .luxury-card {
-            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.45s ease;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease, box-shadow 0.45s ease;
         }
         .luxury-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(201, 168, 76, 0.45);
-            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(201, 168, 76, 0.12);
+            transform: translateY(-6px);
+            border-color: rgba(201, 168, 76, 0.5);
+            box-shadow: 0 24px 55px -15px rgba(0, 0, 0, 0.75), 0 0 32px -10px rgba(201, 168, 76, 0.16);
+        }
+
+        /* Sanctuary Image Smooth Hover Zoom */
+        .sanctuary-img {
+            transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+        .sanctuary-panel:hover .sanctuary-img {
+            transform: scale(1.05);
         }
 
         /* Button Gold Sheen Animation */
@@ -85,20 +150,67 @@
             left: -100%;
             width: 50%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
             transform: skewX(-20deg);
-            transition: 0.6s;
+            transition: 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .btn-gold:hover::after {
             left: 150%;
         }
 
-        /* Smooth Fade In for Tabs */
+        /* Price Toggle Pop Animation */
+        .price-pop {
+            animation: pricePop 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes pricePop {
+            0% { opacity: 0.25; transform: translateY(6px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Smooth Fade In for Tabs & Modal */
         .fade-panel {
             animation: fadePanel 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
         @keyframes fadePanel {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(12px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Scroll-Reveal Utility Classes */
+        .reveal, .reveal-left, .reveal-right, .reveal-scale {
+            opacity: 0;
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal { transform: translateY(28px); }
+        .reveal-left { transform: translateX(-28px); }
+        .reveal-right { transform: translateX(28px); }
+        .reveal-scale { transform: scale(0.96); }
+
+        .reveal.is-visible,
+        .reveal-left.is-visible,
+        .reveal-right.is-visible,
+        .reveal-scale.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        /* Hero Staggered Intro */
+        .hero-enter {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .hero-delay-1 { animation-delay: 120ms; }
+        .hero-delay-2 { animation-delay: 260ms; }
+        .hero-delay-3 { animation-delay: 420ms; }
+        .hero-delay-4 { animation-delay: 560ms; }
+        @keyframes heroEnter {
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -115,9 +227,26 @@
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(201, 168, 76, 0.2);
         }
+
+        /* Respect Reduced Motion Preferences */
+        @media (prefers-reduced-motion: reduce) {
+            .ken-burns, .text-gold-gradient, .scroll-line, .imperator-glow, .hero-enter {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            .reveal, .reveal-left, .reveal-right, .reveal-scale {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
 
     <!-- =================================================================
          1. STICKY NAVIGATION BAR
@@ -127,7 +256,7 @@
             <!-- Brand Wordmark -->
             <a href="#" class="flex items-center gap-3 group">
                 <!-- Minimalist inline SVG Laurel/Shield Emblem -->
-                <svg class="w-7 h-7 text-gold transition-transform duration-500 group-hover:scale-105" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
+                <svg class="w-7 h-7 text-gold transition-transform duration-500 group-hover:scale-110" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2">
                     <path d="M16 3L26 7.5V15.5C26 22.5 21.5 27.5 16 29.5C10.5 27.5 6 22.5 6 15.5V7.5L16 3Z"/>
                     <path d="M16 8V24M11 13L16 10L21 13"/>
                 </svg>
@@ -177,35 +306,38 @@
          2. FULL-VIEWPORT HERO SECTION
     ================================================================== -->
     <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <!-- Background Image with Dark Editorial Overlay -->
+        <!-- Background Image with Ken Burns Slow Zoom & Dark Editorial Overlay -->
         <div class="absolute inset-0 z-0">
             <img 
                 src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2070&q=80" 
                 onerror="this.src='https://placehold.co/1920x1080/0A0A0C/C9A84C?text=GLADIATOR'"
                 alt="Gladiator Private Gym Sanctuary" 
-                class="w-full h-full object-cover object-center opacity-40 scale-105"
+                class="w-full h-full object-cover object-center opacity-40 ken-burns"
             >
             <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/65 to-obsidian"></div>
             <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-transparent to-obsidian/90"></div>
         </div>
 
+        <!-- Ambient Floating Antique-Gold Dust Canvas -->
+        <canvas id="gold-particles" class="absolute inset-0 z-[1] pointer-events-none opacity-80" aria-hidden="true"></canvas>
+
         <!-- Hero Content -->
         <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
-            <div class="inline-flex items-center gap-3 mb-8 px-4 py-1.5 rounded-full border border-gold-hairline bg-charcoal/50 backdrop-blur-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+            <div class="hero-enter hero-delay-1 inline-flex items-center gap-3 mb-8 px-4 py-1.5 rounded-full border border-gold-hairline bg-charcoal/50 backdrop-blur-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
                 <span class="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-gold-light">Founding Memberships Open</span>
             </div>
 
-            <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-[0.1em] text-white leading-[1.08] mb-7">
+            <h1 class="hero-enter hero-delay-2 font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-normal tracking-[0.1em] text-white leading-[1.08] mb-7">
                 Forge Your <span class="text-gold-gradient block sm:inline">Legacy</span>
             </h1>
 
-            <p class="font-editorial text-xl sm:text-2xl md:text-[26px] text-neutral-300 max-w-2xl mx-auto leading-relaxed mb-12 font-light">
+            <p class="hero-enter hero-delay-3 font-editorial text-xl sm:text-2xl md:text-[26px] text-neutral-300 max-w-2xl mx-auto leading-relaxed mb-12 font-light">
                 An invitation-only athletic sanctuary uniting custom-forged strength arenas, thermal recovery suites, and private master coaching.
             </p>
 
             <!-- Hero CTAs -->
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+            <div class="hero-enter hero-delay-4 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
                 <a href="#membership" class="w-full sm:w-auto px-9 py-4 bg-gold text-obsidian text-xs uppercase tracking-[0.22em] font-semibold hover:bg-gold-light transition-all duration-300 rounded-sm btn-gold">
                     Explore Memberships
                 </a>
@@ -215,10 +347,10 @@
             </div>
         </div>
 
-        <!-- Subtle Scroll Indicator -->
-        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+        <!-- Subtle Animated Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-70 z-10">
             <span class="text-[9px] uppercase tracking-[0.3em] text-gold">Scroll</span>
-            <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent"></div>
+            <div class="w-px h-10 bg-gradient-to-b from-gold to-transparent scroll-line"></div>
         </div>
     </section>
 
@@ -228,7 +360,7 @@
     <section id="philosophy" class="py-24 md:py-32 px-6 relative border-t border-white-hairline">
         <div class="max-w-7xl mx-auto">
             <!-- Section Header -->
-            <div class="text-center max-w-2xl mx-auto mb-20">
+            <div class="text-center max-w-2xl mx-auto mb-20 reveal">
                 <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-4">The Philosophy</p>
                 <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] text-white mb-6">
                     Discipline Elevated to Art
@@ -242,9 +374,8 @@
             <!-- 3-Column Pillars Grid -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
                 <!-- Pillar 1 -->
-                <div class="bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
+                <div class="reveal delay-100 bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
                     <div class="w-12 h-12 rounded-sm border border-gold/30 flex items-center justify-center mb-8 text-gold bg-obsidian/50">
-                        <!-- Custom Line Icon: Strength / Barbell -->
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/>
                         </svg>
@@ -257,9 +388,8 @@
                 </div>
 
                 <!-- Pillar 2 -->
-                <div class="bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
+                <div class="reveal delay-200 bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
                     <div class="w-12 h-12 rounded-sm border border-gold/30 flex items-center justify-center mb-8 text-gold bg-obsidian/50">
-                        <!-- Custom Line Icon: Thermal / Flame & Drop -->
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.5C12 2.5 5.5 9.2 5.5 14.5a6.5 6.5 0 0013 0C18.5 9.2 12 2.5 12 2.5z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3 3 0 003-3c0-1.6-3-5-3-5s-3 3.4-3 5a3 3 0 003 3z"/>
@@ -273,9 +403,8 @@
                 </div>
 
                 <!-- Pillar 3 -->
-                <div class="bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
+                <div class="reveal delay-300 bg-charcoal border border-gold-hairline p-10 rounded-sm luxury-card flex flex-col">
                     <div class="w-12 h-12 rounded-sm border border-gold/30 flex items-center justify-center mb-8 text-gold bg-obsidian/50">
-                        <!-- Custom Line Icon: Shield / Sanctuary -->
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L4 7v6c0 5 3.4 9.5 8 11 4.6-1.5 8-6 8-11V7l-8-4z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.5l1.75 1.75 3.75-4"/>
@@ -292,12 +421,12 @@
     </section>
 
     <!-- =================================================================
-         4. INTERACTIVE MEMBERSHIP TIERS
+         4. INTERACTIVE MEMBERSHIP TIERS (INR ₹400 – ₹1,200)
     ================================================================== -->
     <section id="membership" class="py-24 md:py-32 px-6 bg-[#0D0D10] border-t border-white-hairline">
         <div class="max-w-7xl mx-auto">
             <!-- Section Header -->
-            <div class="text-center max-w-2xl mx-auto mb-14">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
                 <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-4">Membership Tiers</p>
                 <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] text-white mb-6">
                     Select Your Standing
@@ -308,7 +437,7 @@
             </div>
 
             <!-- Billing Toggle (Monthly / Annual) -->
-            <div class="flex items-center justify-center mb-16">
+            <div class="flex items-center justify-center mb-16 reveal delay-100">
                 <div class="inline-flex items-center p-1.5 bg-charcoal border border-gold-hairline rounded-full">
                     <button id="toggle-monthly" onclick="setBilling('monthly')" class="px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full transition-all duration-300 text-obsidian bg-gold font-medium">
                         Monthly
@@ -316,21 +445,21 @@
                     <button id="toggle-annual" onclick="setBilling('annual')" class="px-6 py-2.5 text-xs uppercase tracking-[0.18em] rounded-full transition-all duration-300 text-neutral-300 hover:text-white flex items-center gap-2">
                         Annual
                         <span class="hidden sm:inline-block text-[9px] tracking-[0.12em] px-2 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/30">
-                           5 Months Complimentary
+                            2 Months Complimentary
                         </span>
                     </button>
                 </div>
             </div>
             <!-- Mobile Badge for Annual -->
-            <div class="sm:hidden text-center -mt-12 mb-12">
+            <div class="sm:hidden text-center -mt-12 mb-12 reveal delay-100">
                 <span class="text-[10px] uppercase tracking-[0.15em] text-gold">Annual saves 2 complimentary months</span>
             </div>
 
             <!-- 3 Membership Cards -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
                 
-                <!-- TIER 1: CENTURION -->
-                <div class="bg-charcoal border border-white-hairline rounded-sm p-8 sm:p-10 flex flex-col luxury-card">
+                <!-- TIER 1: CENTURION (₹400/mo) -->
+                <div class="reveal delay-100 bg-charcoal border border-white-hairline rounded-sm p-8 sm:p-10 flex flex-col luxury-card">
                     <div class="mb-8">
                         <p class="text-[10px] uppercase tracking-[0.28em] text-neutral-400 mb-2">Foundation Access</p>
                         <h3 class="font-serif text-2xl sm:text-3xl tracking-[0.12em] text-white">CENTURION</h3>
@@ -338,7 +467,7 @@
 
                     <div class="mb-8 pb-8 border-b border-white-hairline">
                         <div class="flex items-baseline gap-2">
-                            <span class="font-serif text-4xl text-white tracking-wider" data-monthly="$40" data-annual="$375" id="price-centurion">$450</span>
+                            <span class="font-serif text-4xl text-white tracking-wider inline-block" data-monthly="₹400" data-annual="₹333" id="price-centurion">₹400</span>
                             <span class="text-xs uppercase tracking-[0.15em] text-neutral-400">/ month</span>
                         </div>
                         <p class="text-xs text-neutral-500 mt-2" id="billing-note-centurion">Billed monthly • Initiation fee applies</p>
@@ -368,8 +497,8 @@
                     </button>
                 </div>
 
-                <!-- TIER 2: IMPERATOR (Signature Highlighted) -->
-                <div class="relative bg-gradient-to-b from-[#1A1814] to-charcoal border border-gold/60 rounded-sm p-8 sm:p-10 flex flex-col luxury-card shadow-[0_0_40px_-15px_rgba(201,168,76,0.2)]">
+                <!-- TIER 2: IMPERATOR (Signature Highlighted - ₹800/mo) -->
+                <div class="reveal-scale delay-200 relative bg-gradient-to-b from-[#1A1814] to-charcoal border border-gold/60 rounded-sm p-8 sm:p-10 flex flex-col luxury-card imperator-glow">
                     <!-- Signature Badge -->
                     <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 bg-gold text-obsidian text-[10px] font-semibold uppercase tracking-[0.25em] rounded-full whitespace-nowrap">
                         Signature Tier
@@ -382,7 +511,7 @@
 
                     <div class="mb-8 pb-8 border-b border-gold-hairline">
                         <div class="flex items-baseline gap-2">
-                            <span class="font-serif text-4xl text-gold-light tracking-wider" data-monthly="$850" data-annual="$708" id="price-imperator">$850</span>
+                            <span class="font-serif text-4xl text-gold-light tracking-wider inline-block" data-monthly="₹800" data-annual="₹667" id="price-imperator">₹800</span>
                             <span class="text-xs uppercase tracking-[0.15em] text-neutral-400">/ month</span>
                         </div>
                         <p class="text-xs text-neutral-400 mt-2" id="billing-note-imperator">Billed monthly • Most selected standing</p>
@@ -416,8 +545,8 @@
                     </button>
                 </div>
 
-                <!-- TIER 3: SOVEREIGN -->
-                <div class="bg-charcoal border border-white-hairline rounded-sm p-8 sm:p-10 flex flex-col luxury-card">
+                <!-- TIER 3: SOVEREIGN (₹1,200/mo) -->
+                <div class="reveal delay-300 bg-charcoal border border-white-hairline rounded-sm p-8 sm:p-10 flex flex-col luxury-card">
                     <div class="mb-8">
                         <p class="text-[10px] uppercase tracking-[0.28em] text-neutral-400 mb-2">Bespoke All-Inclusive</p>
                         <h3 class="font-serif text-2xl sm:text-3xl tracking-[0.12em] text-white">SOVEREIGN</h3>
@@ -425,7 +554,7 @@
 
                     <div class="mb-8 pb-8 border-b border-white-hairline">
                         <div class="flex items-baseline gap-2">
-                            <span class="font-serif text-4xl text-white tracking-wider" data-monthly="$1,900" data-annual="$1,583" id="price-sovereign">$1,900</span>
+                            <span class="font-serif text-4xl text-white tracking-wider inline-block" data-monthly="₹1,200" data-annual="₹1,000" id="price-sovereign">₹1,200</span>
                             <span class="text-xs uppercase tracking-[0.15em] text-neutral-400">/ month</span>
                         </div>
                         <p class="text-xs text-neutral-500 mt-2" id="billing-note-sovereign">Billed monthly • Strictly limited to 25 members</p>
@@ -465,7 +594,7 @@
     <section id="sanctuaries" class="py-24 md:py-32 px-6 border-t border-white-hairline">
         <div class="max-w-7xl mx-auto">
             <!-- Header + Tab Switcher -->
-            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal">
                 <div>
                     <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-4">The Sanctuaries</p>
                     <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] text-white">
@@ -488,15 +617,15 @@
             </div>
 
             <!-- Tab Content Container -->
-            <div class="bg-charcoal border border-gold-hairline rounded-sm overflow-hidden">
+            <div class="reveal delay-100 bg-charcoal border border-gold-hairline rounded-sm overflow-hidden">
                 <!-- Panel 1: Iron Arena -->
                 <div id="panel-iron" class="sanctuary-panel grid grid-cols-1 lg:grid-cols-12 fade-panel">
-                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px]">
+                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px] overflow-hidden">
                         <img 
                             src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1400&q=80" 
                             onerror="this.src='https://placehold.co/900x600/141417/C9A84C?text=The+Iron+Arena'"
                             alt="The Iron Arena" 
-                            class="w-full h-full object-cover"
+                            class="w-full h-full object-cover sanctuary-img"
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal/80"></div>
                     </div>
@@ -521,12 +650,12 @@
 
                 <!-- Panel 2: The Thermae -->
                 <div id="panel-thermae" class="sanctuary-panel hidden grid grid-cols-1 lg:grid-cols-12 fade-panel">
-                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px]">
+                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px] overflow-hidden">
                         <img 
                             src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=80" 
                             onerror="this.src='https://placehold.co/900x600/141417/C9A84C?text=The+Thermae'"
                             alt="The Thermae Recovery Suite" 
-                            class="w-full h-full object-cover"
+                            class="w-full h-full object-cover sanctuary-img"
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal/80"></div>
                     </div>
@@ -551,12 +680,12 @@
 
                 <!-- Panel 3: Private Lounge -->
                 <div id="panel-lounge" class="sanctuary-panel hidden grid grid-cols-1 lg:grid-cols-12 fade-panel">
-                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px]">
+                    <div class="lg:col-span-7 relative min-h-[320px] lg:min-h-[480px] overflow-hidden">
                         <img 
                             src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80" 
                             onerror="this.src='https://placehold.co/900x600/141417/C9A84C?text=Private+Lounge'"
                             alt="The Private Lounge" 
-                            class="w-full h-full object-cover"
+                            class="w-full h-full object-cover sanctuary-img"
                         >
                         <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-charcoal/80"></div>
                     </div>
@@ -587,14 +716,14 @@
     ================================================================== -->
     <section class="py-24 px-6 bg-[#0D0D10] border-t border-white-hairline">
         <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
+            <div class="text-center mb-16 reveal">
                 <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-3">Founding Members</p>
                 <h2 class="font-serif text-3xl sm:text-4xl tracking-[0.08em] text-white">Quiet Authority</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
                 <!-- Quote 1 -->
-                <blockquote class="border border-gold-hairline bg-charcoal/60 p-8 sm:p-10 rounded-sm flex flex-col justify-between">
+                <blockquote class="reveal-left delay-100 border border-gold-hairline bg-charcoal/60 p-8 sm:p-10 rounded-sm flex flex-col justify-between luxury-card">
                     <p class="font-editorial italic text-xl sm:text-2xl text-neutral-200 leading-relaxed mb-8">
                         “Gladiator is the only athletic club I’ve stepped into that feels genuinely restorative rather than chaotic. The Iron Arena at 6 AM is pure discipline.”
                     </p>
@@ -610,7 +739,7 @@
                 </blockquote>
 
                 <!-- Quote 2 -->
-                <blockquote class="border border-gold-hairline bg-charcoal/60 p-8 sm:p-10 rounded-sm flex flex-col justify-between">
+                <blockquote class="reveal-right delay-200 border border-gold-hairline bg-charcoal/60 p-8 sm:p-10 rounded-sm flex flex-col justify-between luxury-card">
                     <p class="font-editorial italic text-xl sm:text-2xl text-neutral-200 leading-relaxed mb-8">
                         “Between the private coaching precision and The Thermae contrast suite, my energy and recovery have never been higher. Worth every single moment.”
                     </p>
@@ -629,11 +758,11 @@
     </section>
 
     <!-- =================================================================
-         8. SOPHISTICATED FOOTER
+         7. SOPHISTICATED FOOTER
     ================================================================== -->
     <footer id="concierge" class="bg-obsidian border-t border-gold-hairline pt-20 pb-12 px-6">
         <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white-hairline">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white-hairline reveal">
                 <!-- Brand Info -->
                 <div class="md:col-span-5">
                     <a href="#" class="inline-flex items-center gap-3 mb-6">
@@ -693,7 +822,7 @@
     </footer>
 
     <!-- =================================================================
-         7. INTERACTIVE APPLICATION / PRIVATE TOUR MODAL
+         8. INTERACTIVE APPLICATION / PRIVATE TOUR MODAL
     ================================================================== -->
     <div id="application-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6">
         <!-- Backdrop -->
@@ -736,9 +865,9 @@
                     <div>
                         <label class="block text-[10px] uppercase tracking-[0.2em] text-neutral-400 mb-2">Preferred Tier</label>
                         <select id="tier-select" class="w-full bg-obsidian border border-white/15 focus:border-gold px-4 py-3 text-sm text-white rounded-sm outline-none transition-colors">
-                            <option value="CENTURION">CENTURION ($40/mo)</option>
-                            <option value="IMPERATOR">IMPERATOR ($80/mo)</option>
-                            <option value="SOVEREIGN">SOVEREIGN ($100/mo)</option>
+                            <option value="CENTURION">CENTURION (₹400/mo)</option>
+                            <option value="IMPERATOR">IMPERATOR (₹800/mo)</option>
+                            <option value="SOVEREIGN">SOVEREIGN (₹1,200/mo)</option>
                         </select>
                     </div>
                     <div>
@@ -775,18 +904,25 @@
     </div>
 
     <!-- =================================================================
-         JAVASCRIPT INTERACTIVITY
+         JAVASCRIPT INTERACTIVITY & ANIMATIONS
     ================================================================== -->
     <script>
-        // 1. Sticky Navbar glass effect on scroll
+        // 1. Sticky Navbar Glass Effect + Top Scroll Progress Bar
         const navbar = document.getElementById('navbar');
+        const scrollProgress = document.getElementById('scroll-progress');
+
         window.addEventListener('scroll', () => {
-            if (window.scrollY > 40) {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            scrollProgress.style.width = `${progress}%`;
+
+            if (scrollTop > 40) {
                 navbar.classList.add('nav-scrolled');
             } else {
                 navbar.classList.remove('nav-scrolled');
             }
-        });
+        }, { passive: true });
 
         // 2. Mobile Menu Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -798,15 +934,15 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // 3. Membership Billing Toggle (Monthly vs Annual)
+        // 3. Membership Billing Toggle (INR Monthly vs Annual with Pop Animation)
         function setBilling(mode) {
             const btnMonthly = document.getElementById('toggle-monthly');
             const btnAnnual = document.getElementById('toggle-annual');
 
             const prices = [
-                { id: 'price-centurion', noteId: 'billing-note-centurion', monthlyNote: 'Billed monthly • Initiation fee applies', annualNote: 'Billed annually ($4,500/yr) • 2 months free' },
-                { id: 'price-imperator', noteId: 'billing-note-imperator', monthlyNote: 'Billed monthly • Most selected standing', annualNote: 'Billed annually ($8,500/yr) • 2 months free' },
-                { id: 'price-sovereign', noteId: 'billing-note-sovereign', monthlyNote: 'Billed monthly • Strictly limited to 25 members', annualNote: 'Billed annually ($19,000/yr) • 2 months free' }
+                { id: 'price-centurion', noteId: 'billing-note-centurion', monthlyNote: 'Billed monthly • Initiation fee applies', annualNote: 'Billed annually (₹4,000/yr) • 2 months free' },
+                { id: 'price-imperator', noteId: 'billing-note-imperator', monthlyNote: 'Billed monthly • Most selected standing', annualNote: 'Billed annually (₹8,000/yr) • 2 months free' },
+                { id: 'price-sovereign', noteId: 'billing-note-sovereign', monthlyNote: 'Billed monthly • Strictly limited to 25 members', annualNote: 'Billed annually (₹12,000/yr) • 2 months free' }
             ];
 
             if (mode === 'annual') {
@@ -824,7 +960,10 @@
             prices.forEach(item => {
                 const el = document.getElementById(item.id);
                 const noteEl = document.getElementById(item.noteId);
+                el.classList.remove('price-pop');
+                void el.offsetWidth; // trigger reflow for replay
                 el.textContent = el.getAttribute(`data-${mode}`);
+                el.classList.add('price-pop');
                 noteEl.textContent = mode === 'annual' ? item.annualNote : item.monthlyNote;
             });
         }
@@ -856,15 +995,11 @@
         const modalEyebrow = document.getElementById('modal-eyebrow');
 
         function openModal(tier = 'IMPERATOR', type = 'membership') {
-            // Reset view
             form.classList.remove('hidden');
             confirmation.classList.add('hidden');
             form.reset();
-
-            // Pre-select tier
             tierSelect.value = tier;
 
-            // Update heading based on trigger
             if (type === 'tour') {
                 modalEyebrow.textContent = 'Private Sanctuary Visit';
                 modalTitle.textContent = 'Book a Private Tour';
@@ -873,7 +1008,6 @@
                 modalTitle.textContent = 'Request Invitation';
             }
 
-            // Show modal
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             document.body.style.overflow = 'hidden';
@@ -891,12 +1025,83 @@
             confirmation.classList.remove('hidden');
         }
 
-        // Close modal on Escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
                 closeModal();
             }
         });
+
+        // 6. Scroll-Reveal IntersectionObserver
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // 7. Ambient Floating Antique-Gold Dust Particles (Hero Canvas)
+        (function initGoldParticles() {
+            const canvas = document.getElementById('gold-particles');
+            if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const PARTICLE_COUNT = 38;
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            }
+
+            function createParticle() {
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.8 + 0.5,
+                    speedY: Math.random() * 0.35 + 0.12,
+                    speedX: (Math.random() - 0.5) * 0.25,
+                    alpha: Math.random() * 0.5 + 0.15,
+                    twinkle: Math.random() * Math.PI * 2
+                };
+            }
+
+            function init() {
+                resize();
+                particles = Array.from({ length: PARTICLE_COUNT }, createParticle);
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                for (let p of particles) {
+                    p.y -= p.speedY;
+                    p.x += p.speedX;
+                    p.twinkle += 0.02;
+                    const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.twinkle));
+
+                    if (p.y < -10) {
+                        p.y = height + 10;
+                        p.x = Math.random() * width;
+                    }
+                    if (p.x < -10) p.x = width + 10;
+                    if (p.x > width + 10) p.x = -10;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(201, 168, 76, ${currentAlpha.toFixed(3)})`;
+                    ctx.fill();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize, { passive: true });
+            init();
+            animate();
+        })();
     </script>
 </body>
 </html>
